@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>パワーストーンの意味 | Pinda Lab</title>
+<meta name="description" content="40種以上のパワーストーンを目的別・チャクラ別・色別に検索できるリファレンス。誕生石・浄化方法・相性つき。プロのヒーラー・占い師にも。">
+<meta property="og:title" content="Power Stone Reference">
+<meta property="og:description" content="40+ crystals, searchable by purpose / chakra / color. Birthstones, cleansing, and compatibility included.">
+<meta property="og:url" content="https://pndshch.github.io/stone-imi/">
+<meta property="og:type" content="website">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    background:
+        radial-gradient(2px 2px at 14% 20%, rgba(255,255,255,0.5), transparent 50%),
+        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(1.5px 1.5px at 66% 24%, rgba(255,255,255,0.5), transparent 50%),
+        radial-gradient(1px 1px at 84% 52%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(1.5px 1.5px at 26% 86%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(1px 1px at 92% 78%, rgba(255,255,255,0.4), transparent 50%),
+        radial-gradient(ellipse at top, #1a1849 0%, #0a0a2a 60%, #000 100%);
+    background-attachment: fixed;
+    color: #e6e3f0;
+    font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', 'Yu Mincho', serif;
+    min-height: 100vh;
+    padding: 18px 14px 40px;
+    user-select: none;
+}
+.container { max-width: 760px; margin: 0 auto; }
+.lang-switch { position: fixed; top: 12px; right: 12px; display: flex; gap: 2px; background: rgba(22,27,34,0.9); border: 1px solid rgba(167,139,250,0.3); border-radius: 8px; padding: 3px; z-index: 1000; }
+.lang-btn { background: transparent; border: none; color: #a78bfa; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 5px; cursor: pointer; font-family: system-ui, sans-serif; }
+.lang-btn.active { background: #fbbf24; color: #1a1849; }
+.topbar { display: flex; justify-content: space-between; color: #a78bfa; font-size: 12px; margin-bottom: 12px; }
+.topbar a { color: #a78bfa; text-decoration: none; font-family: system-ui, sans-serif; }
+.brand { text-align: center; margin-bottom: 16px; }
+.brand-title { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #fbbf24, #fde047, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 2px; }
+.brand-sub { color: #a78bfa; font-size: 11px; margin-top: 4px; letter-spacing: 2px; font-family: system-ui, sans-serif; }
+
+.search-wrap { margin-bottom: 10px; }
+input[type="text"] { width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.4); border: 1px solid rgba(167,139,250,0.4); color: #fff; border-radius: 10px; font-size: 15px; font-family: inherit; outline: none; }
+input[type="text"]:focus { border-color: #fbbf24; }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 12px; background: rgba(0,0,0,0.4); padding: 4px; border-radius: 12px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; padding: 10px 14px; text-align: center; color: #a78bfa; border-radius: 8px; cursor: pointer; font-family: 'Hiragino Maru Gothic ProN', sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tab.active { background: linear-gradient(135deg, rgba(251,191,36,0.25), rgba(245,158,11,0.15)); color: #fbbf24; }
+.tab .count { font-size: 10px; opacity: 0.6; margin-left: 4px; font-family: system-ui, sans-serif; }
+
+.birthday-bar { background: rgba(30,27,75,0.5); border: 1px solid rgba(167,139,250,0.3); padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #c4b5fd; flex-wrap: wrap; }
+.birthday-bar select { background: rgba(0,0,0,0.4); border: 1px solid rgba(167,139,250,0.4); color: #fff; border-radius: 6px; padding: 6px 8px; font-size: 13px; font-family: inherit; outline: none; color-scheme: dark; }
+.bd-result { color: #fbbf24; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+.item { background: linear-gradient(160deg, var(--c1, #312e81), var(--c2, #1e1b4b)); border: 1px solid rgba(251,191,36,0.4); border-radius: 12px; padding: 14px 8px 12px; text-align: center; cursor: pointer; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; position: relative; overflow: hidden; }
+.item:hover { transform: translateY(-3px); border-color: #fbbf24; box-shadow: 0 6px 20px rgba(251,191,36,0.3); }
+.item .gem {
+    width: 44px; height: 44px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), var(--gem, #888) 55%, rgba(0,0,0,0.5));
+    box-shadow: 0 0 14px var(--glow, rgba(255,255,255,0.4)), inset 0 0 8px rgba(255,255,255,0.4);
+}
+.item .nm { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.3; }
+.item .en { font-size: 10px; color: rgba(192,132,252,0.8); margin-top: 2px; font-family: system-ui, sans-serif; font-style: italic; }
+.item .badge { position: absolute; top: 4px; right: 6px; font-size: 9px; color: #fde047; background: rgba(0,0,0,0.5); padding: 2px 5px; border-radius: 8px; font-family: system-ui, sans-serif; font-weight: 700; }
+
+.empty-msg { grid-column: 1 / -1; padding: 40px 20px; text-align: center; color: #6d7680; font-size: 14px; }
+
+.legend { margin-top: 24px; background: rgba(30,27,75,0.4); border: 1px solid rgba(167,139,250,0.3); border-radius: 12px; padding: 14px; }
+.legend-title { color: #fbbf24; font-size: 12px; letter-spacing: 2px; margin-bottom: 10px; font-family: system-ui, sans-serif; font-weight: 700; }
+.legend-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+.legend-row:last-child { margin-bottom: 0; }
+.legend-label { width: 90px; font-size: 12px; color: #c4b5fd; }
+.legend-stones { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.legend-chip { background: rgba(0,0,0,0.4); border: 1px solid rgba(251,191,36,0.3); color: #fde047; font-size: 11px; padding: 3px 8px; border-radius: 12px; font-family: 'Hiragino Maru Gothic ProN', sans-serif; cursor: pointer; }
+.legend-chip:hover { background: rgba(251,191,36,0.2); }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(8px); }
+.modal.show { display: flex; animation: fadein 0.2s; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.modal-inner { background: linear-gradient(160deg, #1e1b4b, #0f0a1f); border: 1px solid rgba(251,191,36,0.4); border-radius: 20px 20px 0 0; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 18px 18px 32px; animation: slideup 0.3s cubic-bezier(.2,.7,.3,1); }
+@keyframes slideup { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-close { position: sticky; top: 0; margin-left: auto; margin-bottom: -32px; width: 36px; height: 36px; background: rgba(0,0,0,0.5); border: 1px solid rgba(167,139,250,0.4); color: #fff; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.detail-head { text-align: center; margin-bottom: 18px; padding: 22px 12px; background: linear-gradient(160deg, var(--c1, #312e81), var(--c2, #1e1b4b)); border: 2px solid rgba(251,191,36,0.4); border-radius: 14px; }
+.detail-gem {
+    width: 80px; height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), var(--gem, #888) 55%, rgba(0,0,0,0.6));
+    box-shadow: 0 0 28px var(--glow, rgba(255,255,255,0.5)), inset 0 0 14px rgba(255,255,255,0.4);
+}
+.detail-name { font-size: 22px; font-weight: 800; color: #fff; }
+.detail-en { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 4px; font-style: italic; font-family: system-ui, sans-serif; }
+.detail-mineral { font-size: 11px; color: #fbbf24; margin-top: 4px; font-family: system-ui, sans-serif; }
+.chips-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.chip { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.5); color: #c4b5fd; padding: 4px 10px; border-radius: 14px; font-size: 11px; font-family: system-ui, sans-serif; font-weight: 700; }
+.chip.gold { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.5); color: #fbbf24; }
+.kw-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+.kw { background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.4); color: #fbbf24; padding: 4px 10px; border-radius: 14px; font-size: 12px; font-family: 'Hiragino Maru Gothic ProN', sans-serif; font-weight: 700; }
+.section { margin-bottom: 12px; padding: 12px 14px; background: rgba(0,0,0,0.3); border-radius: 10px; border-left: 3px solid var(--accent, #a78bfa); }
+.section.good { --accent: #34d399; }
+.section.care { --accent: #f87171; }
+.section.gold { --accent: #fbbf24; }
+.section-title { font-size: 11px; color: var(--accent, #a78bfa); letter-spacing: 2px; margin-bottom: 6px; font-family: system-ui, sans-serif; font-weight: 800; text-transform: uppercase; }
+.section-body { font-size: 14px; line-height: 1.7; color: #e6e3f0; }
+.compat-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.compat { background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.4); color: #6ee7b7; padding: 4px 10px; border-radius: 14px; font-size: 12px; cursor: pointer; transition: background 0.15s; font-family: 'Hiragino Maru Gothic ProN', sans-serif; }
+.compat:hover { background: rgba(52,211,153,0.3); }
+.advice { background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(245,158,11,0.1)); border: 1px solid rgba(251,191,36,0.3); padding: 12px 14px; border-radius: 10px; margin-top: 12px; }
+.advice-label { font-size: 11px; color: #fbbf24; letter-spacing: 2px; margin-bottom: 4px; font-weight: 800; font-family: system-ui, sans-serif; }
+.advice-text { font-size: 14px; line-height: 1.6; color: #fef3c7; }
+
+.footer { margin-top: 30px; text-align: center; color: #6d7680; font-size: 11px; font-family: system-ui, sans-serif; }
+.footer a { color: #6d7680; text-decoration: none; }
+.bmc { display: inline-block; margin: 14px 0 8px; transition: opacity 0.15s; }
+.bmc:hover { opacity: 0.85; }
+.bmc img { display: block; height: 40px; width: auto; margin: 0 auto; }
+.bmc-label { color: #a78bfa; font-size: 11px; margin-top: 18px; font-family: system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="lang-switch">
+    <button class="lang-btn" data-lang="ja">JP</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+</div>
+
+<div class="container">
+    <div class="topbar">
+        <a href="https://pndshch.github.io/" data-i18n="back">← Pinda Lab</a>
+        <span data-i18n="brand">Pinda Lab</span>
+    </div>
+
+    <div class="brand">
+        <div class="brand-title" data-i18n="title">パワーストーンの意味</div>
+        <div class="brand-sub" data-i18n="subtitle">POWER STONE REFERENCE</div>
+    </div>
+
+    <div class="search-wrap">
+        <input type="text" id="search" data-i18n-ph="searchPh" placeholder="石の名前・色・効能で検索…">
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="birthday-bar">
+        <span data-i18n="bdLabel">誕生月:</span>
+        <select id="bd-month">
+            <option value="">--</option>
+        </select>
+        <span class="bd-result" id="bd-result" data-i18n="bdHint">月を選んで誕生石を見る</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="legend">
+        <div class="legend-title" data-i18n="legendChakra">CHAKRA / チャクラ別</div>
+        <div id="legend-chakra"></div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-title" data-i18n="legendColor">COLOR / 色別</div>
+        <div id="legend-color"></div>
+    </div>
+
+    <div class="footer">
+        <p class="bmc-label" data-i18n="bmcLabel">気に入ったら一杯のコーヒーを支援していただけると嬉しいです</p>
+        <a class="bmc" href="https://www.buymeacoffee.com/pndshch" target="_blank" rel="noopener">
+            <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee">
+        </a>
+        <p style="margin-top:14px"><a href="https://pndshch.github.io/" data-i18n="footerHub">Pinda Lab</a> · <a href="https://github.com/pndshch" target="_blank">GitHub</a></p>
+        <p style="margin-top:4px">© 2026 Pinda Lab</p>
+        <p style="margin-top:8px; font-size:10px; color:#484f58" data-i18n="disclaimer">※本アプリは伝承・参考情報です。医療行為の代替ではありません。</p>
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-inner">
+        <button class="modal-close" id="modal-close">×</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// Stone data — 40 entries
+// purposes: love / money / work / health / protect / heal / wisdom / luck
+// ─────────────────────────────────────────────
+const STONES = [
+    { id:"clear-quartz", gem:"#f5f5f5", glow:"rgba(255,255,255,0.7)",
+      ja:{ name:"水晶", en:"Clear Quartz", mineral:"二酸化ケイ素 / Hex 7",
+           kw:["浄化","万能","増幅"],
+           meaning:"全ての石の王様と呼ばれる万能の浄化石。所有者の本質を磨き、他の石の力を増幅させる。クリアな精神状態と直観を授ける。",
+           good:"持ち主の意図やエネルギーをそのまま増幅するため、目的を明確にしてから持つと効果的。瞑想・ヒーリングの基本石。",
+           care:"日光浴・月光浴・流水・セージ・クラスター…どの方法でも浄化できる。逆に他の石を浄化する力もある。",
+           advice:"迷ったらまずこれ。何をしたいか自分でも分からない時、初心に立ち返らせてくれる。" },
+      en:{ name:"Clear Quartz", mineral:"Silicon dioxide / Hex 7",
+           kw:["Purification","Universal","Amplifier"],
+           meaning:"The 'master crystal' that purifies and amplifies whatever intention you set. Sharpens clarity, intuition, and the natural qualities of any other stone it touches.",
+           good:"Because it amplifies what you direct it toward, set a clear intention before carrying it. The default crystal for meditation and healing.",
+           care:"Compatible with every cleansing method — sun, moon, running water, sage, clusters. It can also cleanse other stones.",
+           advice:"When in doubt, start here. It returns you to your beginner's mind." },
+      purposes:["heal","wisdom","protect","luck"], chakra:"crown", color:"white", month:[4] },
+
+    { id:"amethyst", gem:"#9d6bc8", glow:"rgba(157,107,200,0.6)",
+      ja:{ name:"アメジスト", en:"Amethyst", mineral:"紫水晶 / Hex 7",
+           kw:["真実の愛","直観","鎮静"],
+           meaning:"古来「真実の愛を守護する石」として、結婚式や誓いの場で用いられてきた。心を落ち着かせ、深い眠りや明晰な夢をもたらす。",
+           good:"恋愛で揺らぐ心、孤独感、眠れない夜に。霊性・直観力を高めたい時のスタンダード。",
+           care:"日光に長時間当てると褪色する。月光浴・水晶クラスター・セージが安全。",
+           advice:"枕元に置くと、夢を通じて答えが降りてくることがある。" },
+      en:{ name:"Amethyst", mineral:"Purple quartz / Hex 7",
+           kw:["True love","Intuition","Calm"],
+           meaning:"Long called the 'guardian of true love' — placed at weddings and vows. Quiets a restless mind and invites lucid, restorative sleep.",
+           good:"For wobbly hearts, loneliness, sleepless nights. The classic choice for raising intuition and spiritual sensitivity.",
+           care:"Fades in prolonged sunlight. Use moonlight, a quartz cluster, or sage instead.",
+           advice:"Keep one near the pillow — answers often arrive through dreams." },
+      purposes:["love","heal","wisdom"], chakra:"third-eye", color:"purple", month:[2] },
+
+    { id:"rose-quartz", gem:"#f4b6c5", glow:"rgba(244,182,197,0.6)",
+      ja:{ name:"ローズクォーツ", en:"Rose Quartz", mineral:"紅水晶 / Hex 7",
+           kw:["愛","自己愛","赦し"],
+           meaning:"無条件の愛の象徴。他者への愛だけでなく、自分自身への愛と赦しを育てる。傷ついた心を優しく包み込む石。",
+           good:"失恋・自己嫌悪・関係修復・新しい出会いの引き寄せ。胸元（ハートチャクラ）に置くと最も力を発揮する。",
+           care:"日光で褪色。月光・流水・セージで浄化。優しい石なので強い浄化法は不要。",
+           advice:"自分を責めがちな夜、左手に握って眠ると翌朝の景色が変わる。" },
+      en:{ name:"Rose Quartz", mineral:"Pink quartz / Hex 7",
+           kw:["Love","Self-love","Forgiveness"],
+           meaning:"The icon of unconditional love — for others, but more importantly for yourself. Wraps a wounded heart in something soft.",
+           good:"Heartbreak, self-criticism, mending relationships, attracting new connection. Works best at the heart chakra.",
+           care:"Fades in sunlight. Cleanse with moonlight, water, or sage. A gentle stone — no harsh methods needed.",
+           advice:"On nights you're hard on yourself, hold it in your left hand as you fall asleep." },
+      purposes:["love","heal"], chakra:"heart", color:"pink", month:[10] },
+
+    { id:"citrine", gem:"#f4c652", glow:"rgba(244,198,82,0.7)",
+      ja:{ name:"シトリン", en:"Citrine", mineral:"黄水晶 / Hex 7",
+           kw:["金運","自信","太陽"],
+           meaning:"「商人の石」と呼ばれる金運・繁栄の石。太陽のエネルギーを宿し、自信と陽気さを取り戻させる。",
+           good:"独立・転職・営業・自己PR・うつ気味のとき。財布・レジ・ビジネスデスクに置くと相性がよい。",
+           care:"アメジストの仲間だが日光に強い。短時間の日光浴・流水・セージで浄化可。",
+           advice:"金運だけ追い求めると鈍る石。「自分の才能で世の中に貢献したい」と決めた人に応える。" },
+      en:{ name:"Citrine", mineral:"Yellow quartz / Hex 7",
+           kw:["Wealth","Confidence","Solar"],
+           meaning:"The 'merchant's stone' of prosperity. Carries solar energy that restores confidence and cheer.",
+           good:"Going independent, switching jobs, sales, self-promotion, lifting a low mood. Pair it with the wallet, register, or workspace.",
+           care:"A relative of amethyst but sun-tolerant. Brief sunlight, water, or sage all work.",
+           advice:"It dulls for those who chase money alone. It answers people who choose to serve the world with their talent." },
+      purposes:["money","work","luck"], chakra:"solar", color:"yellow", month:[11] },
+
+    { id:"aquamarine", gem:"#7ec8d9", glow:"rgba(126,200,217,0.6)",
+      ja:{ name:"アクアマリン", en:"Aquamarine", mineral:"緑柱石 / Hex 7.5",
+           kw:["コミュニケーション","幸せな結婚","勇気"],
+           meaning:"航海者を守護する「人魚の石」。穏やかな海のように感情を整え、誠実なコミュニケーションを促す。",
+           good:"夫婦・カップル・友人との関係調整、人前で話す前、長旅の前に。喉のチャクラに置くと言葉が滑らかに出る。",
+           care:"日光で褪色しやすい。月光・流水・セージで浄化。",
+           advice:"言葉につまる時、ペンダントとして喉元に下げる。" },
+      en:{ name:"Aquamarine", mineral:"Beryl / Hex 7.5",
+           kw:["Communication","Happy marriage","Courage"],
+           meaning:"The mermaid's stone, guardian of sailors. Calms feelings like a quiet sea and invites honest words.",
+           good:"Tuning marriages, couples, and friendships; before public speaking; before long journeys. Excellent at the throat chakra.",
+           care:"Fades in sun. Cleanse with moon, water, or sage.",
+           advice:"When words won't come, wear it as a pendant on the throat." },
+      purposes:["love","work"], chakra:"throat", color:"blue", month:[3] },
+
+    { id:"lapis", gem:"#1e3a8a", glow:"rgba(30,58,138,0.7)",
+      ja:{ name:"ラピスラズリ", en:"Lapis Lazuli", mineral:"青金石 / Hex 5.5",
+           kw:["真実","人生の節目","聖性"],
+           meaning:"古代エジプトでファラオが纏った神聖な青。人生の重要な転機を呼び込み、本人を真実の姿へと運ぶ「幸運の石」。",
+           good:"進路・転職・引っ越し・別れと出発。ただし生半可な気持ちで持つと試練を引き寄せると言われる。",
+           care:"水・塩は厳禁。セージ・月光・水晶クラスターのみ。",
+           advice:"人生を変えたい覚悟がある人に効く。覚悟がない時は手放してもよい。" },
+      en:{ name:"Lapis Lazuli", mineral:"Lazurite / Hex 5.5",
+           kw:["Truth","Turning point","Sacred"],
+           meaning:"The sacred blue worn by pharaohs. A 'stone of fortune' that pulls in pivotal moments and carries the wearer toward their truer self.",
+           good:"Career changes, moves, partings, fresh starts. Said to invite trials if held without commitment.",
+           care:"No water or salt. Sage, moonlight, or a quartz cluster only.",
+           advice:"It works for those ready to change their life. If you're not, it's fine to set it aside." },
+      purposes:["wisdom","luck","protect"], chakra:"third-eye", color:"blue", month:[9] },
+
+    { id:"turquoise", gem:"#3aa9b1", glow:"rgba(58,169,177,0.6)",
+      ja:{ name:"ターコイズ", en:"Turquoise", mineral:"含水銅アルミ / Hex 5",
+           kw:["旅の守護","友情","勇気"],
+           meaning:"ネイティブアメリカンに「天空の石」と呼ばれた旅と冒険の守護石。危険を察知すると色が変わると伝わる。",
+           good:"出張・留学・新天地への移住・スポーツ・新しい挑戦の前に。友人へのお守りとしても。",
+           care:"汗・水・化粧品で変色しやすい。布で乾拭き、セージのみが安全。",
+           advice:"贈ると絆が深まる石。ただし「無事に帰ってきてね」の気持ちで贈るとよい。" },
+      en:{ name:"Turquoise", mineral:"Hydrous copper aluminum / Hex 5",
+           kw:["Traveler's guard","Friendship","Courage"],
+           meaning:"Called the sky stone by Native Americans, a guardian for travel and adventure. Said to change color when warning of danger.",
+           good:"Business trips, study abroad, relocations, sports, any leap forward. Also an excellent gift charm for a friend.",
+           care:"Sweat, water, and cosmetics discolor it. Dry-wipe and sage only.",
+           advice:"Bonds deepen when gifted — give it with the wish 'come home safely'." },
+      purposes:["protect","luck","work"], chakra:"throat", color:"blue", month:[12] },
+
+    { id:"emerald", gem:"#0d8a5b", glow:"rgba(13,138,91,0.7)",
+      ja:{ name:"エメラルド", en:"Emerald", mineral:"緑柱石 / Hex 7.5",
+           kw:["愛の誓い","知恵","記憶"],
+           meaning:"クレオパトラが愛した「愛と再生の緑」。誠実な愛を守り、知性と弁舌を授け、目の疲れを癒すと伝わる。",
+           good:"結婚・婚約・55周年祝い・受験・スピーチ・長時間のPC作業の合間に。",
+           care:"内包物が多くデリケート。水・塩・超音波厳禁。柔らかい布での乾拭きとセージのみ。",
+           advice:"嘘がつけなくなる石。隠し事のある人とは合わない。" },
+      en:{ name:"Emerald", mineral:"Beryl / Hex 7.5",
+           kw:["Faithful love","Wisdom","Memory"],
+           meaning:"Cleopatra's beloved green of 'love and renewal'. Guards faithful love, sharpens intellect and speech, soothes tired eyes.",
+           good:"Weddings, engagements, the 55th anniversary, exams, speeches, breaks during long screen work.",
+           care:"Heavily included and delicate. No water, salt, or ultrasonic. Soft cloth and sage only.",
+           advice:"It dissolves dishonesty — wear it only if you can speak true." },
+      purposes:["love","wisdom","work"], chakra:"heart", color:"green", month:[5] },
+
+    { id:"ruby", gem:"#c8102e", glow:"rgba(200,16,46,0.7)",
+      ja:{ name:"ルビー", en:"Ruby", mineral:"鋼玉 / Hex 9",
+           kw:["情熱","勝利","生命力"],
+           meaning:"「宝石の女王」。情熱の血潮を象徴し、闘いに勝つエネルギー、生命力を吹き込む。サファイアと兄弟関係にある。",
+           good:"勝負どころ・試合・プレゼン・告白。気力が落ちている時に喝を入れる。",
+           care:"硬度が高く扱いやすい。水・流水・セージOK。塩は避ける。",
+           advice:"押すべき時に背中を蹴ってくる石。優しい石ではない。" },
+      en:{ name:"Ruby", mineral:"Corundum / Hex 9",
+           kw:["Passion","Victory","Vitality"],
+           meaning:"Queen of gems. Symbol of bloodborne passion, energy for victory, and raw life force. Sister stone to sapphire.",
+           good:"High-stakes moments — matches, pitches, confessions. A jolt when willpower is fading.",
+           care:"Hard and easy to handle. Water, running water, and sage are fine. Avoid salt.",
+           advice:"It kicks you forward when you should move. Not a gentle stone." },
+      purposes:["love","work","luck"], chakra:"root", color:"red", month:[7] },
+
+    { id:"sapphire", gem:"#0a4ea8", glow:"rgba(10,78,168,0.7)",
+      ja:{ name:"サファイア", en:"Sapphire", mineral:"鋼玉 / Hex 9",
+           kw:["誠実","聖職者","勝利"],
+           meaning:"中世の聖職者・王侯が身に着けた「聖なる青」。誠実さ・忠誠・冷静な判断を授ける。ルビーと兄弟。",
+           good:"職場での昇進・契約・裁判・面接。誘惑に流されたくない時。",
+           care:"硬度高く水・流水・塩・セージOK。色変・パパラチアは色褪せ注意。",
+           advice:"冷たく感じるほど誠実さを要求してくる。逆に言えば中途半端な誠実さでは応えない。" },
+      en:{ name:"Sapphire", mineral:"Corundum / Hex 9",
+           kw:["Integrity","Clergy","Victory"],
+           meaning:"The 'sacred blue' worn by medieval clergy and royalty. Confers integrity, loyalty, and cool-headed judgment. Sister stone to ruby.",
+           good:"Promotions, contracts, court, interviews. Anywhere temptation must be refused.",
+           care:"Hard. Water, running water, salt, sage all fine. Mind fading on color-change and padparadscha.",
+           advice:"Demands integrity to the point of feeling cold — half measures get nothing back." },
+      purposes:["work","wisdom","protect"], chakra:"third-eye", color:"blue", month:[9] },
+
+    { id:"diamond", gem:"#e8eef5", glow:"rgba(232,238,245,0.9)",
+      ja:{ name:"ダイヤモンド", en:"Diamond", mineral:"炭素 / Hex 10",
+           kw:["永遠の絆","純粋","勝利"],
+           meaning:"自然界で最も硬い、永遠の象徴。所有者の本質を映し出し、揺るがない決意を支える。",
+           good:"婚約・結婚・大事な記念日・人生最大の決断。逆に弱った心では持てない、と古来言われる。",
+           care:"超音波・蒸気洗浄・水・セージ・流水OK。日常的に取り扱いやすい。",
+           advice:"買うものではなく、迎えるもの。覚悟が決まった時に向こうから来る、と言われる。" },
+      en:{ name:"Diamond", mineral:"Carbon / Hex 10",
+           kw:["Eternity","Purity","Victory"],
+           meaning:"The hardest substance in nature, the symbol of forever. Mirrors back the wearer's core and steadies an unshakable resolve.",
+           good:"Engagements, weddings, milestone anniversaries, the largest choices of a life. Said to overwhelm a weakened heart.",
+           care:"Ultrasonic, steam, water, sage, running water — all fine. Easy to live with.",
+           advice:"Not purchased, but received. Tradition says it comes when you have already decided." },
+      purposes:["love","work","luck"], chakra:"crown", color:"white", month:[4] },
+
+    { id:"pearl", gem:"#f4ebd9", glow:"rgba(244,235,217,0.7)",
+      ja:{ name:"パール", en:"Pearl", mineral:"炭酸カルシウム / Hex 3.5",
+           kw:["女性性","母性","清純"],
+           meaning:"月の涙、人魚の涙、海の聖石。母性・優美・忍耐を象徴し、女性のあらゆるステージを守護する。",
+           good:"冠婚葬祭・初対面・授乳期・更年期。フォーマルな品格を演出。",
+           care:"汗・酸・化粧品で艶が落ちる。柔らかい布で軽く拭くだけ。塩・超音波厳禁。",
+           advice:"使う前に身につけ、汗をふいて仕舞う。育てる宝石。" },
+      en:{ name:"Pearl", mineral:"Calcium carbonate / Hex 3.5",
+           kw:["Femininity","Motherhood","Purity"],
+           meaning:"Tears of the moon, of mermaids, the sea's sacred stone. Symbolizes womanhood through every stage.",
+           good:"Ceremonies, first meetings, nursing, menopause. Carries quiet formal dignity.",
+           care:"Sweat, acid, and cosmetics dull the luster. Wipe gently with a soft cloth. No salt or ultrasonic.",
+           advice:"Wear, wipe, store. A jewel you raise over a lifetime." },
+      purposes:["love","heal"], chakra:"sacral", color:"white", month:[6] },
+
+    { id:"opal", gem:"#d6e1f0", glow:"rgba(214,225,240,0.8)",
+      ja:{ name:"オパール", en:"Opal", mineral:"含水ケイ酸 / Hex 5.5",
+           kw:["創造性","希望","虹"],
+           meaning:"光に虹をたたえる「希望の石」。芸術的なひらめき、子どものような自由な感性を呼び戻す。",
+           good:"クリエイター・芸術家・子育て中の親に。スランプ・燃え尽き気味のとき。",
+           care:"水分を内包する繊細な石。乾燥・直射日光・温度差・超音波で割れる。柔らかい布で乾拭きのみ。",
+           advice:"持ち主の感情を映す。落ち込んだ自分を受け入れた瞬間、虹が戻ってくる。" },
+      en:{ name:"Opal", mineral:"Hydrated silica / Hex 5.5",
+           kw:["Creativity","Hope","Rainbow"],
+           meaning:"The 'stone of hope' that holds a rainbow in light. Revives artistic insight and a child's free senses.",
+           good:"Creators, artists, parents in the middle of childrearing; slumps and burnout.",
+           care:"Holds water inside — fragile. Cracks under dry air, direct sun, temperature shock, ultrasonic. Soft dry cloth only.",
+           advice:"Mirrors your feelings. The rainbow returns the moment you accept your low self." },
+      purposes:["heal","wisdom","luck"], chakra:"crown", color:"rainbow", month:[10] },
+
+    { id:"topaz", gem:"#f6c567", glow:"rgba(246,197,103,0.6)",
+      ja:{ name:"トパーズ", en:"Topaz", mineral:"フッ素含水ケイ酸 / Hex 8",
+           kw:["希望","成功","明晰"],
+           meaning:"曇りを払い、目標までの最短ルートを示す石。インペリアル(オレンジ)は富、ブルーは知性を司る。",
+           good:"目標を絞り込みたい時・受験・国家資格・新規事業立ち上げ。",
+           care:"硬いが急冷急熱に弱い。水・流水・セージOK、塩は避ける。",
+           advice:"霧の中にいる感覚の時、ポケットに入れて散歩すると視界が開ける。" },
+      en:{ name:"Topaz", mineral:"Fluor-silicate / Hex 8",
+           kw:["Hope","Success","Clarity"],
+           meaning:"Clears the fog and reveals the shortest path to a goal. Imperial (orange) for wealth, blue for intellect.",
+           good:"Narrowing focus, exams, certifications, launching a new venture.",
+           care:"Hard, but vulnerable to thermal shock. Water, sage, running water; no salt.",
+           advice:"When the day feels hazy, pocket it and walk — clarity returns." },
+      purposes:["work","wisdom","money"], chakra:"solar", color:"yellow", month:[11] },
+
+    { id:"garnet", gem:"#7a1d2b", glow:"rgba(122,29,43,0.6)",
+      ja:{ name:"ガーネット", en:"Garnet", mineral:"ケイ酸塩 / Hex 7",
+           kw:["努力の結実","情熱","継続"],
+           meaning:"「実りの石」。途中で投げ出さない持久力と、長年の努力が形になる時を示す。",
+           good:"地道な勉強・修行・長期のダイエット・離乳食〜中学生の進学を見守る親に。",
+           care:"硬度ありで扱いやすい。水・流水・セージOK。",
+           advice:"派手な逆転を呼ぶのではなく、コツコツやってきた人に「いまだよ」と告げる石。" },
+      en:{ name:"Garnet", mineral:"Silicate / Hex 7",
+           kw:["Fruition","Passion","Persistence"],
+           meaning:"The 'stone of harvest'. Endurance not to give up, and the moment when long effort takes shape.",
+           good:"Slow study, training, long diets; parents watching a child grow from weaning to junior high.",
+           care:"Hard and easy. Water, sage, running water all fine.",
+           advice:"It doesn't grant flashy reversals — it tells the patient one 'now is the time'." },
+      purposes:["work","love","heal"], chakra:"root", color:"red", month:[1] },
+
+    { id:"peridot", gem:"#b6d54a", glow:"rgba(182,213,74,0.6)",
+      ja:{ name:"ペリドット", en:"Peridot", mineral:"カンラン石 / Hex 6.5",
+           kw:["太陽の石","ネガティブ祓い","新緑"],
+           meaning:"「太陽の石」と呼ばれ、暗いものを跳ね返す力を持つ。嫉妬・ねたみ・呪詛から守ると伝わる。",
+           good:"職場・学校でのいじめ・対人トラブル・SNS疲れ。恨みを抱える自分を解放したい時。",
+           care:"汗・酸・温度差で曇る。柔らかい布での乾拭き、セージ。塩・超音波避ける。",
+           advice:"被害者意識から抜け出させる石。誰かを呪う気持ちのとき、自分を見直すきっかけをくれる。" },
+      en:{ name:"Peridot", mineral:"Olivine / Hex 6.5",
+           kw:["Solar","Negativity ward","New green"],
+           meaning:"The 'sun stone'. Repels darkness — said to guard against jealousy, envy, and curses.",
+           good:"Workplace or school bullying, interpersonal trouble, social-media fatigue. When you want to put down a grudge.",
+           care:"Sweat, acid, thermal shock cloud it. Soft cloth and sage. No salt or ultrasonic.",
+           advice:"Pulls you out of victimhood. When you'd curse someone, it nudges you to look at yourself." },
+      purposes:["protect","heal","luck"], chakra:"heart", color:"green", month:[8] },
+
+    { id:"moonstone", gem:"#dbe5f1", glow:"rgba(219,229,241,0.7)",
+      ja:{ name:"ムーンストーン", en:"Moonstone", mineral:"長石 / Hex 6",
+           kw:["月","女性周期","直観"],
+           meaning:"月の満ち欠けを宿す石。女性ホルモン・月経・妊娠・出産の周期に寄り添う。直観を研ぎ澄ます。",
+           good:"PMS・妊活・産前産後・更年期。新月・満月の瞑想に。",
+           care:"硬度はそこそこ。月光浴が最適。塩・超音波避ける。",
+           advice:"焦って結果を求めると曇る石。月のリズムで動ける人を支える。" },
+      en:{ name:"Moonstone", mineral:"Feldspar / Hex 6",
+           kw:["Moon","Cycles","Intuition"],
+           meaning:"Holds the moon's phases. Aligns with the rhythms of menstruation, pregnancy, and birth. Sharpens intuition.",
+           good:"PMS, fertility, perinatal seasons, menopause. New-moon and full-moon meditation.",
+           care:"Moderately hard. Moonlight is ideal. Avoid salt and ultrasonic.",
+           advice:"Clouds for those who rush. Supports those who can move with the moon." },
+      purposes:["love","heal","wisdom"], chakra:"sacral", color:"white", month:[6] },
+
+    { id:"sunstone", gem:"#e58c3d", glow:"rgba(229,140,61,0.7)",
+      ja:{ name:"サンストーン", en:"Sunstone", mineral:"長石 / Hex 6",
+           kw:["太陽","行動力","リーダー"],
+           meaning:"夜明けの太陽のような橙赤色。ためらいを破り、最初の一歩を踏み出させる「リーダーの石」。",
+           good:"営業・起業・スポーツ・スピーチ。ムーンストーンの対極にあり、内向きの自分を外へ押し出す。",
+           care:"日光浴OK、流水・セージOK。",
+           advice:"ムーンストーンとペアで持つと、内省と行動のバランスが取れる。" },
+      en:{ name:"Sunstone", mineral:"Feldspar / Hex 6",
+           kw:["Sun","Action","Leader"],
+           meaning:"The orange-red of dawn. Breaks hesitation and sparks the first step — the 'leader's stone'.",
+           good:"Sales, founding, sports, speeches. The opposite pole to moonstone, pushing the inward self outward.",
+           care:"Sunlight, water, and sage all fine.",
+           advice:"Carry it with moonstone — reflection and action balance each other." },
+      purposes:["work","money","luck"], chakra:"solar", color:"orange", month:[7] },
+
+    { id:"obsidian", gem:"#0e0e10", glow:"rgba(60,60,72,0.6)",
+      ja:{ name:"オブシディアン", en:"Obsidian", mineral:"火山ガラス / Hex 5",
+           kw:["真実の鏡","魔除け","切断"],
+           meaning:"火山が瞬時に冷えて生まれる黒曜石。負のエネルギーを跳ね返し、心の奥にある「見たくない真実」を映す。",
+           good:"悪縁切り・依存からの脱却・引っ越し直後の家の浄化・玄関の魔除けに。",
+           care:"水・流水・セージ・月光OK。塩は短時間。",
+           advice:"優しい慰めはくれない。「もう辞めよう」と決めた人を後押しする。" },
+      en:{ name:"Obsidian", mineral:"Volcanic glass / Hex 5",
+           kw:["Mirror of truth","Ward","Cutting"],
+           meaning:"Lava flash-cooled into glass. Reflects negative energy and reveals the 'truth you didn't want to see'.",
+           good:"Cutting bad ties, leaving dependencies, cleansing a new home, guarding an entryway.",
+           care:"Water, sage, moonlight fine. Salt only briefly.",
+           advice:"It won't comfort you — it backs the person who has already decided to stop." },
+      purposes:["protect","heal"], chakra:"root", color:"black", month:[] },
+
+    { id:"onyx", gem:"#1a1a1a", glow:"rgba(60,60,60,0.5)",
+      ja:{ name:"オニキス", en:"Onyx", mineral:"玉髄 / Hex 7",
+           kw:["意志の石","誘惑断ち","集中"],
+           meaning:"古来「意志を貫く石」。誘惑・甘え・浮ついた心を遮断し、目標達成までの集中力を保たせる。",
+           good:"禁酒・禁煙・ダイエット・受験勉強・徹夜の作業。仕事のお守りに。",
+           care:"水・流水・セージ・塩・水晶クラスターすべてOK。",
+           advice:"「孤独でも貫きたい」と決めた人を支える石。寂しさを埋める石ではない。" },
+      en:{ name:"Onyx", mineral:"Chalcedony / Hex 7",
+           kw:["Will","Refusal","Focus"],
+           meaning:"The classical 'stone of will'. Cuts off temptations and keeps focus until the goal is met.",
+           good:"Quitting drinking or smoking, dieting, exam study, all-night work, a desk talisman.",
+           care:"Water, running water, sage, salt, quartz cluster — all fine.",
+           advice:"Backs those who chose to stay the course alone. Not a stone for filling loneliness." },
+      purposes:["work","protect"], chakra:"root", color:"black", month:[] },
+
+    { id:"hematite", gem:"#41434a", glow:"rgba(120,120,140,0.5)",
+      ja:{ name:"ヘマタイト", en:"Hematite", mineral:"赤鉄鉱 / Hex 5.5",
+           kw:["勝利","グラウンディング","血"],
+           meaning:"古代ローマの兵士が戦場に持ち込んだ「軍神の石」。意識を地に下ろし、揺るがない判断を導く。",
+           good:"プレゼン・試合・面接・大事な交渉。地に足がつかない時、不眠で頭が冴えすぎる時に。",
+           care:"金属光沢ゆえ汗・水で錆びる。乾拭き、セージのみ。",
+           advice:"重さで安心する石。動けないほどフワフワしている時、足首に近い場所で持つ。" },
+      en:{ name:"Hematite", mineral:"Iron oxide / Hex 5.5",
+           kw:["Victory","Grounding","Blood"],
+           meaning:"Carried into battle by Roman soldiers — the 'god of war's stone'. Pulls awareness back to the ground.",
+           good:"Pitches, matches, interviews, big negotiations. When you're too floaty, or when insomnia keeps the head racing.",
+           care:"Metallic — sweat and water rust it. Dry cloth and sage only.",
+           advice:"A stone you trust by its weight. When too airy to move, keep it near the ankles." },
+      purposes:["work","protect","heal"], chakra:"root", color:"black", month:[] },
+
+    { id:"tigers-eye", gem:"#a16526", glow:"rgba(161,101,38,0.6)",
+      ja:{ name:"タイガーアイ", en:"Tiger's Eye", mineral:"クロシドライト / Hex 7",
+           kw:["金運","洞察","勇敢"],
+           meaning:"虎の眼のごとく見抜く力の石。チャンスを逃さない直観力と、行動に移す金運パワー。",
+           good:"投資・営業・商談・新規開拓。金運・仕事運の鉄板。",
+           care:"水・流水・セージOK、塩は短時間。",
+           advice:"漠然と金運を願うより「いまの仕事で結果を出す」と決めた人に応える。" },
+      en:{ name:"Tiger's Eye", mineral:"Crocidolite / Hex 7",
+           kw:["Wealth","Insight","Bravery"],
+           meaning:"Seeing power, like a tiger's eye. Spots opportunity and gives the courage to act on it.",
+           good:"Investing, sales, negotiations, prospecting — the staple for money and career.",
+           care:"Water, running water, sage are fine. Brief salt only.",
+           advice:"Rewards 'I will produce results in the work I have', not 'I want money in general'." },
+      purposes:["money","work","luck"], chakra:"solar", color:"yellow", month:[] },
+
+    { id:"malachite", gem:"#0d6b45", glow:"rgba(13,107,69,0.6)",
+      ja:{ name:"マラカイト", en:"Malachite", mineral:"塩基性炭酸銅 / Hex 4",
+           kw:["危険察知","母性","変容"],
+           meaning:"母なる地球の鉱脈の色。子どもや家族を守る石として伝わる。危険が近づくと割れて知らせるとも。",
+           good:"妊婦・育児中の親・教師・医療従事者。災害用の備えのお守りに。",
+           care:"銅を含み水・酸・塩で溶ける。乾拭き・セージのみ。",
+           advice:"持ち主のために身を呈す石。割れたら役目を終えたと考え、土へ返す。" },
+      en:{ name:"Malachite", mineral:"Basic copper carbonate / Hex 4",
+           kw:["Danger sense","Motherhood","Transmutation"],
+           meaning:"The green of Mother Earth's vein. Long known as a protector of children and family. Said to crack when danger nears.",
+           good:"Expecting parents, caregivers, teachers, medical workers. A talisman for emergencies.",
+           care:"Contains copper — dissolves in water, acid, or salt. Dry cloth and sage only.",
+           advice:"It bears the burden for its owner. If it cracks, return it to the earth — its work is done." },
+      purposes:["protect","heal","love"], chakra:"heart", color:"green", month:[] },
+
+    { id:"amazonite", gem:"#52b3a4", glow:"rgba(82,179,164,0.5)",
+      ja:{ name:"アマゾナイト", en:"Amazonite", mineral:"微斜長石 / Hex 6",
+           kw:["希望","勇気","新天地"],
+           meaning:"「ホープストーン」。アマゾン川流域で女戦士に授けられたと伝わる、未来への一歩を踏み出す石。",
+           good:"転職・起業・引っ越し・卒業・退職。決まらない自分の背中を押す。",
+           care:"水・セージOK。塩・直射日光は控える。",
+           advice:"「やってみたい」を「やる」に変える石。完璧主義で動けない人に効く。" },
+      en:{ name:"Amazonite", mineral:"Microcline / Hex 6",
+           kw:["Hope","Courage","New ground"],
+           meaning:"The hope stone — said to have been given to warrior women along the Amazon. The stone of a fresh first step.",
+           good:"Career changes, founding, moving, graduating, retiring. Pushes the indecisive forward.",
+           care:"Water and sage fine. Avoid salt and direct sunlight.",
+           advice:"Turns 'I'd like to' into 'I'll do it' — perfect for perfectionists who can't start." },
+      purposes:["work","luck","heal"], chakra:"throat", color:"green", month:[] },
+
+    { id:"carnelian", gem:"#c8553d", glow:"rgba(200,85,61,0.6)",
+      ja:{ name:"カーネリアン", en:"Carnelian", mineral:"玉髄 / Hex 7",
+           kw:["勇気","行動力","若返り"],
+           meaning:"古代エジプトで戦士・狩人に持たされた赤橙色の石。臆病さを焼き、行動力と若々しい情熱を呼び覚ます。",
+           good:"先延ばし癖・初対面・スピーチ・告白・スポーツ。",
+           care:"水・流水・セージ・短時間の日光浴OK。",
+           advice:"考えすぎる人に「まず動いて」と告げる石。動けば景色が変わる。" },
+      en:{ name:"Carnelian", mineral:"Chalcedony / Hex 7",
+           kw:["Courage","Action","Youth"],
+           meaning:"Red-orange stone carried by Egyptian warriors and hunters. Burns timidity and revives young passion.",
+           good:"Procrastination, first meetings, speeches, confessions, sports.",
+           care:"Water, running water, sage, brief sun all fine.",
+           advice:"Tells the over-thinker 'move first'. The view changes when you move." },
+      purposes:["work","love","luck"], chakra:"sacral", color:"orange", month:[7] },
+
+    { id:"smoky", gem:"#5a4a3a", glow:"rgba(120,100,80,0.5)",
+      ja:{ name:"スモーキークォーツ", en:"Smoky Quartz", mineral:"煙水晶 / Hex 7",
+           kw:["グラウンディング","解毒","現実"],
+           meaning:"地球の中心と繋がる「アースストーン」。フワフワした思考や霊的な過敏さを地に下ろし、現実的な力に変える。",
+           good:"霊感が強すぎて疲れる人・寝つけない人・現実逃避傾向のある人。仕事と地に足の付いた生活へ戻したい時。",
+           care:"日光で褪色しやすい。水・流水・セージ・月光OK。",
+           advice:"瞑想の最後に握ると、現実の体に戻ってこられる。" },
+      en:{ name:"Smoky Quartz", mineral:"Smoky quartz / Hex 7",
+           kw:["Grounding","Detox","Reality"],
+           meaning:"The 'earth stone' that connects to the planet's core. Pulls floaty thinking and spiritual sensitivity back into the body.",
+           good:"For those who tire from over-sensitivity, sleeplessness, or avoidance. To return to grounded daily life.",
+           care:"Fades in sun. Water, sage, moonlight fine.",
+           advice:"Hold one to close a meditation — it returns you to the body." },
+      purposes:["heal","protect"], chakra:"root", color:"brown", month:[] },
+
+    { id:"rutilated", gem:"#d8c570", glow:"rgba(216,197,112,0.7)",
+      ja:{ name:"ルチルクォーツ", en:"Rutilated Quartz", mineral:"金線入り水晶 / Hex 7",
+           kw:["金運","直観","ビジネス"],
+           meaning:"水晶の中を金色の針(ルチル)が走る、金運の代表石。富の流れを呼び込み、商売の勘を研ぐ。",
+           good:"独立・経営・投資・営業。シトリン・タイガーアイと並ぶ金運三巨頭。",
+           care:"水・流水・セージOK。日光は短時間。",
+           advice:"「誰のために稼ぐか」を決めた人に効く。自分の欲だけだと逃げていく。" },
+      en:{ name:"Rutilated Quartz", mineral:"Quartz w/ rutile / Hex 7",
+           kw:["Wealth","Intuition","Business"],
+           meaning:"Quartz threaded with golden rutile needles — the headline money stone. Pulls in the flow of wealth and sharpens commercial instinct.",
+           good:"Going independent, running a business, investing, selling. With citrine and tiger's eye, one of the wealth trio.",
+           care:"Water, running water, sage. Brief sunlight.",
+           advice:"Rewards 'who am I earning for' — pure greed makes it slip away." },
+      purposes:["money","work","luck"], chakra:"solar", color:"yellow", month:[] },
+
+    { id:"howlite", gem:"#ebebe5", glow:"rgba(235,235,229,0.6)",
+      ja:{ name:"ハウライト", en:"Howlite", mineral:"ホウ酸塩鉱物 / Hex 3.5",
+           kw:["怒り鎮静","睡眠","感情整理"],
+           meaning:"白く穏やかな鎮静の石。湧き上がる怒りや焦りを鎮め、感情の波を整える。",
+           good:"イライラする時・喧嘩の後・PMS・育児や介護の疲れ・寝付きが悪い時。",
+           care:"水で溶ける可能性あり。柔らかい布での乾拭き・セージのみ。",
+           advice:"怒りを我慢する石ではなく、怒りの理由を見つめさせる石。" },
+      en:{ name:"Howlite", mineral:"Borate mineral / Hex 3.5",
+           kw:["Anger calm","Sleep","Sorting feelings"],
+           meaning:"A quiet white sedative. Calms rising anger or impatience and smooths the wave of feelings.",
+           good:"Irritation, after a fight, PMS, exhaustion from caregiving, restless sleep.",
+           care:"May dissolve in water. Soft dry cloth and sage only.",
+           advice:"It does not suppress anger — it asks you to look at why." },
+      purposes:["heal","love"], chakra:"crown", color:"white", month:[] },
+
+    { id:"sodalite", gem:"#1f3a8a", glow:"rgba(31,58,138,0.6)",
+      ja:{ name:"ソーダライト", en:"Sodalite", mineral:"ナトリウム含有 / Hex 6",
+           kw:["論理","学習","真実"],
+           meaning:"群青の中に白い葉脈を持つ「論理の石」。感情に流されず、理性的に判断する助けとなる。",
+           good:"勉強・研究・データ分析・クレーム対応・SNS論争を冷静に切り抜けたい時。",
+           care:"水・流水・セージ・月光OK。塩は控える。",
+           advice:"恋愛で熱くなりすぎたとき胸ポケットに。冷静さが戻る。" },
+      en:{ name:"Sodalite", mineral:"Sodium-bearing / Hex 6",
+           kw:["Logic","Study","Truth"],
+           meaning:"Deep blue veined with white — the 'logic stone'. Helps you decide with reason, not waves of feeling.",
+           good:"Study, research, data analysis, customer-service heat, getting through online arguments.",
+           care:"Water, running water, sage, moonlight. Skip salt.",
+           advice:"Tuck in a chest pocket when love runs too hot — clarity returns." },
+      purposes:["wisdom","work"], chakra:"throat", color:"blue", month:[] },
+
+    { id:"fluorite", gem:"#7b9be0", glow:"rgba(123,155,224,0.6)",
+      ja:{ name:"フローライト", en:"Fluorite", mineral:"フッ化カルシウム / Hex 4",
+           kw:["天才の石","集中","記憶"],
+           meaning:"虹色の縞をもつ「天才の石」。情報を整理し、記憶を定着させる。脳のオーバーヒートを冷ます。",
+           good:"受験生・研究者・エンジニア・徹夜作業の人に。机の上に置くだけでも効果があると伝わる。",
+           care:"非常に脆く割れやすい。水・短時間OK、強い衝撃・温度差・塩・超音波厳禁。",
+           advice:"勉強机に置くと、ここから先は集中タイム、と気持ちが切り替わる。" },
+      en:{ name:"Fluorite", mineral:"Calcium fluoride / Hex 4",
+           kw:["Genius","Focus","Memory"],
+           meaning:"Rainbow-banded 'genius stone'. Sorts information, anchors memory, cools an overheating brain.",
+           good:"Students, researchers, engineers, the chronically pulling all-nighters. Tradition says it works just by sitting on a desk.",
+           care:"Very brittle. Brief water; no shock, thermal swings, salt, or ultrasonic.",
+           advice:"On a study desk it becomes a switch: 'from here on, I focus'." },
+      purposes:["wisdom","work","heal"], chakra:"third-eye", color:"purple", month:[] },
+
+    { id:"chrysoprase", gem:"#8fbf7a", glow:"rgba(143,191,122,0.6)",
+      ja:{ name:"クリソプレーズ", en:"Chrysoprase", mineral:"含ニッケル玉髄 / Hex 7",
+           kw:["金運","愛","若葉"],
+           meaning:"アレキサンダー大王が遠征に持ち歩いたと伝わる金運と幸運の緑石。新緑のエネルギーで再出発を支える。",
+           good:"再就職・新規事業・再婚・産後復帰。停滞からの再起。",
+           care:"水・流水・セージOK。直射日光で褪色。",
+           advice:"過去の失敗を引きずる人を新しい春へ運ぶ石。" },
+      en:{ name:"Chrysoprase", mineral:"Nickel-bearing chalcedony / Hex 7",
+           kw:["Wealth","Love","New leaf"],
+           meaning:"The green stone of luck and wealth said to travel with Alexander the Great. Energy of new leaves for restarting.",
+           good:"Re-employment, new ventures, remarriage, returning to work after parenting. Coming back from stagnation.",
+           care:"Water, running water, sage; fades in direct sun.",
+           advice:"Carries those still tied to past failures into a new spring." },
+      purposes:["money","love","luck"], chakra:"heart", color:"green", month:[] },
+
+    { id:"prehnite", gem:"#c8d680", glow:"rgba(200,214,128,0.6)",
+      ja:{ name:"プレナイト", en:"Prehnite", mineral:"ケイ酸塩 / Hex 6",
+           kw:["手放し","断捨離","予知"],
+           meaning:"持ち主の中の不要なものを浮かび上がらせる「断捨離の石」。手放した先に直観・予知が冴えると伝わる。",
+           good:"片付け・引っ越し・人間関係の整理・前世療法・夢日記をつけ始めた時。",
+           care:"水・セージOK。長時間の日光・塩は控える。",
+           advice:"ためこみ癖のある人に。「今日捨てる」と決めると応える。" },
+      en:{ name:"Prehnite", mineral:"Silicate / Hex 6",
+           kw:["Letting go","Decluttering","Prevision"],
+           meaning:"The 'declutter stone' that brings what no longer serves to the surface. After release, intuition and foresight sharpen.",
+           good:"Cleaning, moving, sorting relationships, past-life work, starting a dream journal.",
+           care:"Water and sage fine. Avoid long sunlight and salt.",
+           advice:"For hoarders — when you decide 'I'll let one thing go today', it answers." },
+      purposes:["wisdom","heal"], chakra:"heart", color:"green", month:[] },
+
+    { id:"larimar", gem:"#7ec5d8", glow:"rgba(126,197,216,0.6)",
+      ja:{ name:"ラリマー", en:"Larimar", mineral:"含銅ペクトライト / Hex 5",
+           kw:["カリブの海","トラウマ癒し","女性性"],
+           meaning:"カリブ海ドミニカ共和国のみで採れる空と海の石。深い悲しみ・トラウマを波のように溶かす。",
+           good:"喪失体験・離別・虐待からの回復・自己肯定感の回復。長期療養中の人に。",
+           care:"日光・水・塩で褪色。柔らかい布・セージ・月光のみ。",
+           advice:"焦って治そうとせず、波の音を聞くように長く一緒にいると効く。" },
+      en:{ name:"Larimar", mineral:"Copper-bearing pectolite / Hex 5",
+           kw:["Caribbean","Trauma healing","Femininity"],
+           meaning:"A sky-and-sea stone found only in the Dominican Republic. Dissolves deep grief and trauma like a slow wave.",
+           good:"Loss, separation, recovery from abuse, rebuilding self-worth. Long-term recuperation.",
+           care:"Sun, water, and salt fade it. Soft cloth, sage, and moonlight only.",
+           advice:"Don't rush a cure — sit with it long, like listening to surf." },
+      purposes:["heal","love"], chakra:"throat", color:"blue", month:[] },
+
+    { id:"black-tourmaline", gem:"#1a1a1a", glow:"rgba(80,80,80,0.5)",
+      ja:{ name:"ブラックトルマリン", en:"Black Tourmaline", mineral:"ショール / Hex 7",
+           kw:["最強の魔除け","電磁波","結界"],
+           meaning:"魔除けの代表格。負のエネルギー・電磁波・呪詛・霊的干渉までを跳ね返すと言われる。家の四隅に置く伝統あり。",
+           good:"夜勤の人・霊的に過敏な人・引っ越したての家・PCに長時間向かう人。",
+           care:"非常に頑丈。水・流水・塩・セージ・月光すべてOK。",
+           advice:"持ち主の弱さを攻撃せず、外からの攻撃だけを返す。優しい守護者。" },
+      en:{ name:"Black Tourmaline", mineral:"Schorl / Hex 7",
+           kw:["Strongest ward","EMF","Boundary"],
+           meaning:"The headline protective stone — said to repel negativity, EMF, curses, and spiritual intrusion. Tradition places one in each corner of a home.",
+           good:"Night-shift workers, the spiritually sensitive, freshly moved homes, anyone glued to a screen.",
+           care:"Tough as nails. Water, salt, sage, moonlight all fine.",
+           advice:"It does not attack your weakness — only what comes from outside. A gentle guardian." },
+      purposes:["protect","heal"], chakra:"root", color:"black", month:[] },
+
+    { id:"selenite", gem:"#f8f6e3", glow:"rgba(248,246,227,0.7)",
+      ja:{ name:"セレナイト", en:"Selenite", mineral:"石膏 / Hex 2",
+           kw:["月光","他石浄化","聖域"],
+           meaning:"月の女神セレネの名を持つ純白の石。あらゆる石を浄化し、空間を聖域へと変える。",
+           good:"クリスタル収集家の浄化用に。寝室・瞑想スペースに。",
+           care:"非常に柔らかく、水で溶ける。乾拭きとセージのみ。逆に他の石を浄化する力がある。",
+           advice:"持ち主自身を浄化する前に、まず空間ごと浄化してくれる石。" },
+      en:{ name:"Selenite", mineral:"Gypsum / Hex 2",
+           kw:["Moonlight","Cleanses other stones","Sanctuary"],
+           meaning:"Pure white stone named for the moon goddess Selene. Cleanses any other stone and turns a room into a sanctuary.",
+           good:"Crystal collectors' cleansing wand. Bedrooms and meditation corners.",
+           care:"Very soft and water-soluble. Dry cloth and sage only. It also cleanses other stones.",
+           advice:"Before it cleanses you, it cleanses the space around you." },
+      purposes:["heal","wisdom","protect"], chakra:"crown", color:"white", month:[] },
+
+    { id:"labradorite", gem:"#3a4f5b", glow:"rgba(80,140,180,0.6)",
+      ja:{ name:"ラブラドライト", en:"Labradorite", mineral:"長石 / Hex 6",
+           kw:["夜","オーロラ","隠された才能"],
+           meaning:"光の角度で青緑に煌めく「夜の石」。眠っている才能や前世の能力を呼び覚ますと伝わる。",
+           good:"自分が何をしたいか分からない人・霊感が目覚め始めた人・占い師・カウンセラー。",
+           care:"水・流水・セージ・月光OK。長時間の日光は控える。",
+           advice:"光が見える角度を探すように、自分の隠された一面を探す時間をくれる石。" },
+      en:{ name:"Labradorite", mineral:"Feldspar / Hex 6",
+           kw:["Night","Aurora","Hidden gift"],
+           meaning:"The 'night stone' that flashes blue-green at certain angles. Said to awaken sleeping talents and past-life abilities.",
+           good:"Those unsure what they want, those whose intuition is waking up, readers and counselors.",
+           care:"Water, running water, sage, moonlight. Avoid prolonged sun.",
+           advice:"As you tilt for the flash, it gives you time to find a hidden side of yourself." },
+      purposes:["wisdom","heal","protect"], chakra:"third-eye", color:"rainbow", month:[] },
+
+    { id:"tanzanite", gem:"#5050b8", glow:"rgba(80,80,184,0.7)",
+      ja:{ name:"タンザナイト", en:"Tanzanite", mineral:"ゾイサイト / Hex 6.5",
+           kw:["人生の再設計","神聖","唯一無二"],
+           meaning:"タンザニアの一鉱山でしか採れない希少な紫青。20代後半〜中年の人生再設計を支えると伝わる。",
+           good:"30代・40代の方向転換、起業、結婚、子育て期の自己再発見。",
+           care:"温度差・超音波・塩で割れる。柔らかい布・セージのみ。",
+           advice:"「もうこのままでいいや」と思えなくなった人に届く石。" },
+      en:{ name:"Tanzanite", mineral:"Zoisite / Hex 6.5",
+           kw:["Redesign","Sacred","One of one"],
+           meaning:"The rare violet-blue from one mine in Tanzania. Said to support a redesign of life from late twenties through midlife.",
+           good:"Thirties-to-forties pivots, founding, marriage, finding yourself again during parenting years.",
+           care:"Thermal shock, ultrasonic, salt can crack it. Soft cloth and sage only.",
+           advice:"Reaches the one who can no longer accept 'this is fine as is'." },
+      purposes:["wisdom","work"], chakra:"third-eye", color:"purple", month:[12] },
+
+    { id:"alexandrite", gem:"#6b8e6e", glow:"rgba(107,142,110,0.7)",
+      ja:{ name:"アレキサンドライト", en:"Alexandrite", mineral:"クリソベリル / Hex 8.5",
+           kw:["二面性","変容","運命"],
+           meaning:"昼は緑、夜は赤に変わる「皇帝の石」。一日の中で二度生まれ変わる象徴。極限状態を乗り越える勇気を与える。",
+           good:"重大な決断・人生の二択・両立(仕事と家庭、夢と現実)に悩む時。",
+           care:"硬く扱いやすい。水・流水・セージ・短時間日光OK。",
+           advice:"どちらか一方を選ぶ石ではなく、両方を抱える覚悟を促す石。" },
+      en:{ name:"Alexandrite", mineral:"Chrysoberyl / Hex 8.5",
+           kw:["Duality","Metamorphosis","Destiny"],
+           meaning:"Green by day, red by night — the 'emperor's stone'. Symbol of being reborn twice in a single day. Lends courage at the limit.",
+           good:"Major decisions, two-path forks, holding work and family together, dream and reality together.",
+           care:"Hard, easy. Water, sage, brief sun all fine.",
+           advice:"Not a stone for choosing one — it invites you to carry both." },
+      purposes:["love","work","luck"], chakra:"heart", color:"green", month:[6] },
+
+    { id:"jade", gem:"#3a8265", glow:"rgba(58,130,101,0.6)",
+      ja:{ name:"翡翠 / ジェイド", en:"Jade", mineral:"ヒスイ輝石 / Hex 6.5",
+           kw:["徳","長寿","成功"],
+           meaning:"中国・日本で「徳と長寿の石」と尊ばれる。家族の繁栄・健康・徳を高い次元で守る。",
+           good:"家族・先祖・墓守を担う立場の人。長く続けたい仕事・家業・店舗のお守りに。",
+           care:"水・流水・セージOK。塩・酸は控える。",
+           advice:"派手なご利益より、静かに永く効く石。家族写真の隣に置くとよい。" },
+      en:{ name:"Jade", mineral:"Jadeite / Hex 6.5",
+           kw:["Virtue","Longevity","Success"],
+           meaning:"Honored in China and Japan as a stone of virtue and long life. Guards family prosperity, health, and ethics over generations.",
+           good:"Those carrying the family, the ancestors, the long-running business or shop.",
+           care:"Water, running water, sage. Avoid salt and acid.",
+           advice:"Quiet, long-lasting blessing — place beside the family photo." },
+      purposes:["heal","money","love"], chakra:"heart", color:"green", month:[3] },
+
+    { id:"morganite", gem:"#f4a8b3", glow:"rgba(244,168,179,0.6)",
+      ja:{ name:"モルガナイト", en:"Morganite", mineral:"緑柱石 / Hex 7.5",
+           kw:["優しさ","赦し","成熟した愛"],
+           meaning:"エメラルド・アクアマリンと同じベリル族の桃色石。激情ではなく、成熟した穏やかな愛を象徴する。",
+           good:"30代以降の恋愛・再婚・パートナーへの感謝を伝えたい時・自己受容。",
+           care:"水・流水・セージOK。長時間の直射日光は控える。",
+           advice:"ローズクォーツが「自分を愛する」石なら、これは「許す」石。" },
+      en:{ name:"Morganite", mineral:"Beryl / Hex 7.5",
+           kw:["Tenderness","Forgiveness","Mature love"],
+           meaning:"A pink beryl, sister to emerald and aquamarine. Symbol of mature, settled love rather than the storm of passion.",
+           good:"Love after thirty, remarriage, telling a partner thank-you, self-acceptance.",
+           care:"Water, running water, sage. Avoid prolonged direct sun.",
+           advice:"If rose quartz is 'self-love', this is 'forgiveness'." },
+      purposes:["love","heal"], chakra:"heart", color:"pink", month:[] },
+
+    { id:"chalcedony", gem:"#a4c4d4", glow:"rgba(164,196,212,0.5)",
+      ja:{ name:"カルセドニー", en:"Chalcedony", mineral:"潜晶質石英 / Hex 6.5",
+           kw:["人間関係","包容","母性"],
+           meaning:"乳青色のおだやかな石。敵意を中和し、人間関係をやわらかく包む。",
+           good:"職場の人間関係・嫁姑・PTA・子どもの友達トラブル。誰とでも仲良くしすぎて疲れている人にも。",
+           care:"水・流水・セージOK。",
+           advice:"「断れない自分」を責めるのではなく、まず深呼吸させてくれる石。" },
+      en:{ name:"Chalcedony", mineral:"Cryptocrystalline quartz / Hex 6.5",
+           kw:["Relationships","Embrace","Motherhood"],
+           meaning:"A milky-blue gentle stone. Neutralizes hostility and softens relationships.",
+           good:"Workplace dynamics, in-laws, PTA, kids' friendships, even those who tire from being too kind.",
+           care:"Water, running water, sage all fine.",
+           advice:"Doesn't scold the 'I-can't-say-no' self — first lets you breathe." },
+      purposes:["love","heal"], chakra:"throat", color:"blue", month:[] },
+];
+
+// ─────────────────────────────────────────────
+const I18N = {
+    ja: {
+        title: "パワーストーンの意味",
+        subtitle: "POWER STONE REFERENCE",
+        brand: "Pinda Lab",
+        back: "← Pinda Lab",
+        searchPh: "石の名前・色・効能で検索…",
+        bdLabel: "誕生月:",
+        bdHint: "月を選んで誕生石を見る",
+        legendChakra: "CHAKRA / チャクラ別",
+        legendColor: "COLOR / 色別",
+        bmcLabel: "気に入ったら一杯のコーヒーを支援していただけると嬉しいです",
+        footerHub: "Pinda Lab",
+        disclaimer: "※本アプリは伝承・参考情報です。医療行為の代替ではありません。",
+        empty: "該当する石が見つかりません",
+        secMeaning:"意味", secGood:"こんな時に", secCare:"浄化と扱い方", secCompat:"相性のよい石", secAdvice:"ぴんだのひとこと",
+        chakraLabels: { root:"第1 ルート", sacral:"第2 セイクラル", solar:"第3 ソーラー", heart:"第4 ハート", throat:"第5 スロート", "third-eye":"第6 サードアイ", crown:"第7 クラウン" },
+        colorLabels: { white:"白", black:"黒", red:"赤", pink:"桃", orange:"橙", yellow:"黄", green:"緑", blue:"青", purple:"紫", brown:"茶", rainbow:"虹" },
+        purposeLabels: { all:"すべて", love:"恋愛", money:"金運", work:"仕事", health:"健康", protect:"魔除け", heal:"癒し", wisdom:"叡智", luck:"幸運" },
+        bdResult: (m, names) => `${m}月の誕生石: ${names}`,
+    },
+    en: {
+        title: "Power Stone Reference",
+        subtitle: "CRYSTAL MEANINGS",
+        brand: "Pinda Lab",
+        back: "← Pinda Lab",
+        searchPh: "Search by name, color, or purpose…",
+        bdLabel: "Birth month:",
+        bdHint: "Pick a month to see its birthstone",
+        legendChakra: "BY CHAKRA",
+        legendColor: "BY COLOR",
+        bmcLabel: "If you enjoy it, a cup of coffee would mean a lot",
+        footerHub: "Pinda Lab",
+        disclaimer: "* For tradition and reference only — not medical advice.",
+        empty: "No stones match your filter.",
+        secMeaning:"Meaning", secGood:"Use it for", secCare:"Care & cleansing", secCompat:"Pairs well with", secAdvice:"Pinda's note",
+        chakraLabels: { root:"1 Root", sacral:"2 Sacral", solar:"3 Solar", heart:"4 Heart", throat:"5 Throat", "third-eye":"6 Third Eye", crown:"7 Crown" },
+        colorLabels: { white:"White", black:"Black", red:"Red", pink:"Pink", orange:"Orange", yellow:"Yellow", green:"Green", blue:"Blue", purple:"Purple", brown:"Brown", rainbow:"Rainbow" },
+        purposeLabels: { all:"All", love:"Love", money:"Wealth", work:"Career", health:"Health", protect:"Protect", heal:"Healing", wisdom:"Wisdom", luck:"Luck" },
+        bdResult: (m, names) => `Month ${m} birthstone: ${names}`,
+    },
+};
+
+// Birthstone month → stone ids (modern + traditional combined)
+const BIRTHSTONES = {
+    1: ["garnet"],
+    2: ["amethyst"],
+    3: ["aquamarine","jade"],
+    4: ["diamond","clear-quartz"],
+    5: ["emerald"],
+    6: ["pearl","moonstone","alexandrite"],
+    7: ["ruby","carnelian","sunstone"],
+    8: ["peridot"],
+    9: ["sapphire","lapis"],
+    10: ["opal","rose-quartz"],
+    11: ["citrine","topaz"],
+    12: ["turquoise","tanzanite"],
+};
+
+let CURRENT_LANG = "ja";
+let CURRENT_PURPOSE = "all";
+let CURRENT_QUERY = "";
+
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+
+function buildTabs() {
+    const tabsEl = $("#tabs");
+    const purposes = ["all","love","money","work","protect","heal","wisdom","luck"];
+    const dict = I18N[CURRENT_LANG].purposeLabels;
+    tabsEl.innerHTML = purposes.map(p => {
+        const count = p === "all" ? STONES.length : STONES.filter(s => s.purposes.includes(p)).length;
+        return `<div class="tab ${p===CURRENT_PURPOSE?'active':''}" data-p="${p}">${dict[p]} <span class="count">${count}</span></div>`;
+    }).join("");
+    $$(".tab", tabsEl).forEach(t => {
+        t.addEventListener("click", () => {
+            CURRENT_PURPOSE = t.dataset.p;
+            buildTabs(); render();
+        });
+    });
+}
+
+function buildBirthdaySelect() {
+    const sel = $("#bd-month");
+    sel.innerHTML = '<option value="">--</option>' +
+        Array.from({length:12}, (_,i)=>i+1).map(m => `<option value="${m}">${m}</option>`).join("");
+    sel.addEventListener("change", () => {
+        const m = parseInt(sel.value, 10);
+        const r = $("#bd-result");
+        if (!m) { r.textContent = I18N[CURRENT_LANG].bdHint; r.onclick = null; return; }
+        const ids = BIRTHSTONES[m] || [];
+        const names = ids.map(id => STONES.find(s=>s.id===id)?.[CURRENT_LANG].name || "").filter(Boolean).join(" / ");
+        r.textContent = I18N[CURRENT_LANG].bdResult(m, names);
+        r.onclick = () => { if (ids[0]) openModal(ids[0]); };
+    });
+}
+
+function matches(stone) {
+    if (CURRENT_PURPOSE !== "all" && !stone.purposes.includes(CURRENT_PURPOSE)) return false;
+    if (!CURRENT_QUERY) return true;
+    const q = CURRENT_QUERY.toLowerCase();
+    const dictPur = I18N[CURRENT_LANG].purposeLabels;
+    const dictCol = I18N[CURRENT_LANG].colorLabels;
+    const haystack = [
+        stone.id, stone.color,
+        stone.ja.name, stone.ja.en, stone.ja.kw.join(" "), stone.ja.meaning,
+        stone.en.name, stone.en.kw.join(" "), stone.en.meaning,
+        ...stone.purposes.map(p => dictPur[p]),
+        dictCol[stone.color] || stone.color,
+    ].join(" ").toLowerCase();
+    return haystack.includes(q);
+}
+
+function render() {
+    const grid = $("#grid");
+    const list = STONES.filter(matches);
+    if (!list.length) {
+        grid.innerHTML = `<div class="empty-msg">${I18N[CURRENT_LANG].empty}</div>`;
+    } else {
+        grid.innerHTML = list.map(s => {
+            const t = s[CURRENT_LANG];
+            const isBirth = Object.values(BIRTHSTONES).flat().includes(s.id);
+            const month = s.month?.[0];
+            return `<div class="item" data-id="${s.id}" style="--gem:${s.gem};--glow:${s.glow};--c1:${s.gem}33;--c2:#1e1b4b">
+                <div class="gem"></div>
+                <div class="nm">${t.name}</div>
+                <div class="en">${s.id !== 'jade' ? s.en.name : 'Jade'}</div>
+                ${month ? `<div class="badge">${month}月</div>` : ""}
+            </div>`;
+        }).join("");
+        $$(".item", grid).forEach(el => {
+            el.addEventListener("click", () => openModal(el.dataset.id));
+        });
+    }
+
+    // legends
+    renderLegends();
+}
+
+function renderLegends() {
+    const T = I18N[CURRENT_LANG];
+    const chakraEl = $("#legend-chakra");
+    const chakraOrder = ["root","sacral","solar","heart","throat","third-eye","crown"];
+    chakraEl.innerHTML = chakraOrder.map(c => {
+        const stones = STONES.filter(s => s.chakra === c);
+        if (!stones.length) return "";
+        return `<div class="legend-row">
+            <span class="legend-label">${T.chakraLabels[c]}</span>
+            <span class="legend-stones">${stones.map(s => `<span class="legend-chip" data-id="${s.id}">${s[CURRENT_LANG].name}</span>`).join("")}</span>
+        </div>`;
+    }).join("");
+
+    const colorOrder = ["white","pink","red","orange","yellow","green","blue","purple","brown","black","rainbow"];
+    const colorEl = $("#legend-color");
+    colorEl.innerHTML = colorOrder.map(c => {
+        const stones = STONES.filter(s => s.color === c);
+        if (!stones.length) return "";
+        return `<div class="legend-row">
+            <span class="legend-label">${T.colorLabels[c]}</span>
+            <span class="legend-stones">${stones.map(s => `<span class="legend-chip" data-id="${s.id}">${s[CURRENT_LANG].name}</span>`).join("")}</span>
+        </div>`;
+    }).join("");
+
+    $$(".legend-chip").forEach(el => el.addEventListener("click", () => openModal(el.dataset.id)));
+}
+
+function openModal(id) {
+    const s = STONES.find(x => x.id === id);
+    if (!s) return;
+    const t = s[CURRENT_LANG];
+    const T = I18N[CURRENT_LANG];
+
+    // Compatible: same chakra OR shares a purpose, exclude self, top 5
+    const compat = STONES.filter(x => x.id !== s.id && (x.chakra === s.chakra || x.purposes.some(p => s.purposes.includes(p))))
+        .slice(0, 6);
+
+    const purposeChips = s.purposes.map(p => `<span class="chip gold">${T.purposeLabels[p]}</span>`).join("");
+    const chakraChip = `<span class="chip">${T.chakraLabels[s.chakra]}</span>`;
+    const colorChip = `<span class="chip">${T.colorLabels[s.color] || s.color}</span>`;
+
+    $("#modal-body").innerHTML = `
+        <div class="detail-head" style="--gem:${s.gem};--glow:${s.glow}">
+            <div class="detail-gem"></div>
+            <div class="detail-name">${t.name}</div>
+            <div class="detail-en">${s.en.name}</div>
+            <div class="detail-mineral">${t.mineral}</div>
+        </div>
+        <div class="chips-row">${chakraChip}${colorChip}${purposeChips}</div>
+        <div class="kw-row">${t.kw.map(k => `<span class="kw">${k}</span>`).join("")}</div>
+        <div class="section">
+            <div class="section-title">${T.secMeaning}</div>
+            <div class="section-body">${t.meaning}</div>
+        </div>
+        <div class="section good">
+            <div class="section-title">${T.secGood}</div>
+            <div class="section-body">${t.good}</div>
+        </div>
+        <div class="section care">
+            <div class="section-title">${T.secCare}</div>
+            <div class="section-body">${t.care}</div>
+        </div>
+        ${compat.length ? `<div class="section gold">
+            <div class="section-title">${T.secCompat}</div>
+            <div class="compat-list">${compat.map(c => `<span class="compat" data-id="${c.id}">${c[CURRENT_LANG].name}</span>`).join("")}</div>
+        </div>` : ""}
+        <div class="advice">
+            <div class="advice-label">${T.secAdvice}</div>
+            <div class="advice-text">${t.advice}</div>
+        </div>
+    `;
+    $("#modal").classList.add("show");
+    $$(".compat").forEach(el => el.addEventListener("click", () => openModal(el.dataset.id)));
+}
+
+function closeModal() { $("#modal").classList.remove("show"); }
+
+function applyLang(lang) {
+    CURRENT_LANG = lang;
+    document.documentElement.lang = lang;
+    const dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof dict[key] === "string") el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (typeof dict[key] === "string") el.placeholder = dict[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    try { localStorage.setItem('stone-imi-lang', lang); } catch (e) {}
+    buildTabs(); render();
+    // Reset bd hint
+    const sel = $("#bd-month");
+    if (sel) {
+        const r = $("#bd-result");
+        const m = parseInt(sel.value, 10);
+        if (!m) { r.textContent = I18N[CURRENT_LANG].bdHint; }
+        else {
+            const ids = BIRTHSTONES[m] || [];
+            const names = ids.map(id => STONES.find(s=>s.id===id)?.[CURRENT_LANG].name || "").filter(Boolean).join(" / ");
+            r.textContent = I18N[CURRENT_LANG].bdResult(m, names);
+        }
+    }
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+$("#search").addEventListener("input", e => { CURRENT_QUERY = e.target.value.trim(); render(); });
+$("#modal-close").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e => { if (e.target === $("#modal")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+(function init() {
+    let lang = null;
+    try { lang = localStorage.getItem('stone-imi-lang'); } catch (e) {}
+    if (!lang) {
+        const nav = (navigator.language || 'ja').toLowerCase();
+        lang = nav.startsWith('ja') ? 'ja' : 'en';
+    }
+    buildBirthdaySelect();
+    applyLang(lang);
+})();
+</script>
+</body>
+</html>
